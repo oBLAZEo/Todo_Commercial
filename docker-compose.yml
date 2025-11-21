@@ -1,0 +1,33 @@
+
+
+services:
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "5000:5000"
+    # Optional: Mount volume for nodemon development (if you switch to dev mode)
+    # volumes:
+    #   - ./backend:/app
+    # environment:
+    #   NODE_ENV: development # Or production
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    environment:
+      # Set the backend API URL to use the backend service name in the Docker network
+      - VITE_API_URL=http://backend:5000/api/todos
+    depends_on:
+      - backend
+    # Optional: Mount volume for Vite development server (if you switch to dev mode)
+    # volumes:
+    #   - ./frontend:/app
+    #   - /app/node_modules # Exclude node_modules from host mount
+    # command: npm run dev # Use Vite dev server command
+
